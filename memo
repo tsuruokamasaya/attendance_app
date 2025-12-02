@@ -1,0 +1,23 @@
+db構造
+CREATE TABLE attendance (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    birth DATE,
+    role ENUM('staff', 'employee') NOT NULL
+);
+
+CREATE TABLE log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    name VARCHAR(255),
+    log_type ENUM('clock_in', 'clock_out') NOT NULL,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE report (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    name VARCHAR(255),
+    report TEXT,
+    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);
